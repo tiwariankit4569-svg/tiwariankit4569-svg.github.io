@@ -1,143 +1,176 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiwari Accounting Online | Ankit Tiwari</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #eef4fa;
-            --card: #ffffff;
-            --navy: #1e3a8a;
-            --navy-dark: #172554;
-            --accent: #2563eb;
-            --gold: #d97706;
-            --text: #1e293b;
-            --muted: #475569;
-            --green: #16a34a;
-            --orange: #ea580c;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.6; scroll-behavior: smooth; overflow-x: hidden; }
-
-        /* Background Floating Accounting Icons */
-        .bg-anim { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-        .bg-anim span { position: absolute; bottom: -60px; font-size: 2.2rem; color: var(--navy); opacity: 0.08; animation: up 18s linear infinite; }
-        .bg-anim span:nth-child(1) { left: 10%; animation-duration: 15s; }
-        .bg-anim span:nth-child(2) { left: 30%; animation-duration: 21s; animation-delay: 2s; }
-        .bg-anim span:nth-child(3) { left: 50%; animation-duration: 18s; animation-delay: 5s; }
-        .bg-anim span:nth-child(4) { left: 70%; animation-duration: 23s; animation-delay: 1s; }
-        .bg-anim span:nth-child(5) { left: 88%; animation-duration: 17s; animation-delay: 4s; }
-        @keyframes up { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 20% { opacity: 0.09; } 80% { opacity: 0.09; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
-
-        header, section, footer { position: relative; z-index: 2; }
-
-        /* Header */
-        header { background: var(--navy-dark); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--accent); flex-wrap: wrap; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .logo { font-family: 'Montserrat', sans-serif; color: #ffffff; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.5px; }
-        .logo span { color: #60a5fa; }
-        nav { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; }
-        nav a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
-        nav a:hover { color: #60a5fa; }
-        .nav-btn { padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
-        .c-green { background: var(--green); color: #fff !important; }
-        .c-blue { background: var(--accent); color: #fff !important; }
-        .c-orange { background: var(--orange); color: #fff !important; border: none; cursor: pointer; }
-
-        /* Hero Section */
-        .hero { padding: 3.5rem 5%; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); border-bottom: 1px solid #bfdbfe; }
-        .hero-left { flex: 1.3; min-width: 280px; }
-        .welcome { background: #ffffff; border-left: 5px solid var(--navy); padding: 1rem 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; box-shadow: 0 4px 10px rgba(30, 58, 138, 0.08); }
-        .welcome h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 4px; }
-        .welcome p { font-size: 0.92rem; color: var(--muted); }
-        .hero-left h1 { font-family: 'Montserrat', sans-serif; font-size: 2.6rem; color: var(--navy-dark); }
-        .hero-left h1 span { color: var(--accent); }
-        .sub { color: var(--navy); font-weight: 600; font-size: 1.1rem; margin: 5px 0 12px 0; }
-        .desc { color: var(--muted); margin-bottom: 1.5rem; font-size: 1rem; }
-        .btns { display: flex; gap: 12px; flex-wrap: wrap; }
-        .btn { padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-
-        .hero-right { flex: 0.7; min-width: 250px; background: var(--navy-dark); color: #ffffff; border: 3px dashed #60a5fa; border-radius: 20px; padding: 2.5rem 1.5rem; text-align: center; box-shadow: 0 10px 25px rgba(30, 58, 138, 0.2); }
-        .hero-right h2 { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; letter-spacing: 1px; }
-        .hero-right p { color: #93c5fd; font-size: 0.85rem; letter-spacing: 2px; margin-top: 6px; }
-
-        /* Sections & Cards */
-        .sec { max-width: 1150px; margin: auto; padding: 3.5rem 1.5rem; }
-        .sec-title { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 2rem; margin-bottom: 2.2rem; color: var(--navy-dark); }
-        .sec-title span { color: var(--accent); }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
-        .card { background: var(--card); border: 1px solid #cbd5e1; border-top: 4px solid var(--navy); border-radius: 12px; padding: 1.8rem; box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05); }
-        .card h3 { color: var(--navy); margin-bottom: 12px; font-family: 'Montserrat', sans-serif; font-size: 1.2rem; }
-        .card ul { list-style: none; }
-        .card li { color: var(--text); font-size: 0.93rem; margin-bottom: 8px; padding-left: 22px; position: relative; }
-        .card li::before { content: '✔'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
-        .card p { color: var(--muted); font-size: 0.95rem; }
-
-        .row { display: flex; justify-content: space-between; padding: 9px 12px; background: #f1f5f9; border-radius: 6px; margin-bottom: 8px; font-size: 0.9rem; color: var(--text); }
-        .row span:last-child { color: var(--green); font-weight: 600; }
-
-        .exp-box { background: var(--card); padding: 2.2rem; border-radius: 15px; border: 1px solid #cbd5e1; border-left: 5px solid var(--accent); box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05); }
-        .exp-box p { margin-bottom: 1.2rem; color: var(--text); font-size: 1.02rem; }
-        .exp-box strong { color: var(--navy); }
-        .exp-box ul { list-style: none; }
-        .exp-box li { margin-bottom: 10px; padding-left: 24px; position: relative; color: var(--muted); }
-        .exp-box li::before { content: '➤'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
-
-        .contact-box { background: var(--navy-dark); color: #ffffff; padding: 3rem 1.5rem; border-radius: 16px; text-align: center; max-width: 720px; margin: auto; box-shadow: 0 10px 25px rgba(23, 37, 84, 0.25); }
-        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 1.5rem; margin-top: 2rem; font-size: 0.9rem; }
-
-        /* Popup Modal */
-        .modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15, 23, 42, 0.8); padding: 20px; overflow-y: auto; }
-        .modal-box { background: #ffffff; color: var(--text); margin: 2% auto; padding: 2rem; border: 2px solid var(--navy); border-radius: 16px; max-width: 520px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
-        .close { color: var(--navy); float: right; font-size: 28px; font-weight: bold; cursor: pointer; line-height: 1; }
-        .warn { background: #fef2f2; border: 1px solid #ef4444; color: #b91c1c; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin: 12px 0; }
-        .fg { margin-bottom: 12px; }
-        .fg label { display: block; color: var(--navy); font-weight: 600; margin-bottom: 4px; font-size: 0.9rem; }
-        .fg input, .fg select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--text); font-size: 0.95rem; }
-        .sub-btn { width: 100%; padding: 13px; background: var(--orange); color: #fff; border: none; border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiwari Accounting Online | Ankit Tiwari</title>
+<style>
+:root{--bg:#eef4fa;--card:#ffffff;--navy:#1e3a8a;--dark:#172554;--blue:#2563eb;--text:#1e293b;--muted:#475569;--green:#16a34a;--orange:#ea580c;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;}
+body{background:var(--bg);color:var(--text);line-height:1.6;scroll-behavior:smooth;overflow-x:hidden;}
+.bg-anim{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bg-anim span{position:absolute;bottom:-60px;font-size:2rem;color:var(--navy);opacity:0.08;animation:up 18s linear infinite;}
+.bg-anim span:nth-child(1){left:10%;animation-duration:15s;}
+.bg-anim span:nth-child(2){left:35%;animation-duration:21s;animation-delay:2s;}
+.bg-anim span:nth-child(3){left:65%;animation-duration:18s;animation-delay:4s;}
+.bg-anim span:nth-child(4){left:88%;animation-duration:22s;animation-delay:1s;}
+@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0;}20%{opacity:0.09;}80%{opacity:0.09;}100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}}
+header,section,footer{position:relative;z-index:2;}
+header{background:var(--dark);padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--blue);flex-wrap:wrap;gap:10px;}
+.logo{color:#fff;font-size:1.25rem;font-weight:700;}
+.logo span{color:#60a5fa;}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;}
+nav a{color:#e2e8f0;text-decoration:none;font-size:0.9rem;font-weight:500;cursor:pointer;}
+.nbtn{padding:6px 14px;border-radius:20px;font-size:0.85rem;font-weight:600;}
+.cg{background:var(--green);color:#fff!important;}
+.cb{background:var(--blue);color:#fff!important;}
+.co{background:var(--orange);color:#fff!important;border:none;cursor:pointer;}
+.hero{padding:3rem 5%;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;background:linear-gradient(135deg,#dbeafe,#eff6ff);border-bottom:1px solid #bfdbfe;}
+.hl{flex:1.3;min-width:280px;}
+.wel{background:#fff;border-left:5px solid var(--navy);padding:1rem;border-radius:8px;margin-bottom:1.2rem;box-shadow:0 3px 8px rgba(0,0,0,0.06);}
+.wel h3{color:var(--navy);font-size:1.1rem;margin-bottom:4px;}
+.wel p{font-size:0.9rem;color:var(--muted);}
+.hl h1{font-size:2.4rem;color:var(--dark);}
+.hl h1 span{color:var(--blue);}
+.sub{color:var(--navy);font-weight:600;font-size:1.05rem;margin:4px 0 10px;}
+.desc{color:var(--muted);margin-bottom:1.4rem;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn{padding:11px 22px;border-radius:30px;text-decoration:none;font-weight:600;font-size:0.95rem;display:inline-block;}
+.hr{flex:0.7;min-width:240px;background:var(--dark);color:#fff;border:3px dashed #60a5fa;border-radius:20px;padding:2rem 1.5rem;text-align:center;}
+.hr p{color:#93c5fd;font-size:0.85rem;letter-spacing:2px;margin-top:5px;}
+.sec{max-width:1150px;margin:auto;padding:3rem 1.5rem;}
+.stitle{text-align:center;font-size:1.85rem;margin-bottom:2rem;color:var(--dark);}
+.stitle span{color:var(--blue);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem;}
+.card{background:var(--card);border:1px solid #cbd5e1;border-top:4px solid var(--navy);border-radius:12px;padding:1.6rem;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.card h3{color:var(--navy);margin-bottom:10px;font-size:1.15rem;}
+.card ul{list-style:none;}
+.card li{font-size:0.92rem;margin-bottom:7px;padding-left:20px;position:relative;}
+.card li::before{content:'✔';position:absolute;left:0;color:var(--blue);font-weight:bold;}
+.card p{color:var(--muted);font-size:0.94rem;}
+.row{display:flex;justify-content:space-between;padding:8px 12px;background:#f1f5f9;border-radius:6px;margin-bottom:8px;font-size:0.9rem;}
+.row span:last-child{color:var(--green);font-weight:600;}
+.exp{background:var(--card);padding:2rem;border-radius:14px;border:1px solid #cbd5e1;border-left:5px solid var(--blue);}
+.exp p{margin-bottom:1rem;}
+.exp strong{color:var(--navy);}
+.exp ul{list-style:none;}
+.exp li{margin-bottom:9px;padding-left:22px;position:relative;color:var(--muted);}
+.exp li::before{content:'➤';position:absolute;left:0;color:var(--blue);font-weight:bold;}
+.cbox{background:var(--dark);color:#fff;padding:2.5rem 1.5rem;border-radius:16px;text-align:center;max-width:700px;margin:auto;}
+footer{background:#0f172a;color:#94a3b8;text-align:center;padding:1.4rem;margin-top:2rem;font-size:0.9rem;}
+.modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.85);padding:20px;overflow-y:auto;}
+.mbox{background:#fff;color:var(--text);margin:2% auto;padding:1.8rem;border:2px solid var(--navy);border-radius:16px;max-width:500px;}
+.close{color:var(--navy);float:right;font-size:28px;font-weight:bold;cursor:pointer;line-height:1;}
+.warn{background:#fef2f2;border:1px solid #ef4444;color:#b91c1c;padding:10px;border-radius:8px;font-size:0.88rem;margin:12px 0;}
+.fg{margin-bottom:12px;}
+.fg label{display:block;color:var(--navy);font-weight:600;margin-bottom:4px;font-size:0.9rem;}
+.fg input,.fg select{width:100%;padding:10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.95rem;}
+.sbtn{width:100%;padding:12px;background:var(--orange);color:#fff;border:none;border-radius:30px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:6px;}
+</style>
 </head>
 <body>
 
-<div class="bg-anim">
-    <span>📒</span><span>📊</span><span>₹</span><span>📑</span><span>🧮</span>
-</div>
+<div class="bg-anim"><span>📒</span><span>📊</span><span>₹</span><span>📑</span></div>
 
 <header>
-    <div class="logo">TIWARI <span>ACCOUNTING ONLINE</span></div>
-    <nav>
-        <a href="#services">GST &amp; Online Services</a>
-        <a href="#statements">ITR &amp; Balance Sheet</a>
-        <a href="#experience">Experience</a>
-        <a href="#training">Training</a>
-        <a onclick="openModal()">Admission</a>
-        <a href="tel:+917509927907" class="nav-btn c-green">📞 Call Now</a>
-        <a href="mailto:tiwariankit4569@gmail.com" class="nav-btn c-blue">✉️ Email</a>
-    </nav>
+  <div class="logo">TIWARI <span>ACCOUNTING ONLINE</span></div>
+  <nav>
+    <a href="#services">Online Services</a>
+    <a href="#statements">ITR &amp; Balance Sheet</a>
+    <a href="#experience">Experience</a>
+    <a href="#training">Training</a>
+    <a onclick="openModal()">Admission</a>
+    <a href="tel:+917509927907" class="nbtn cg">📞 Call Now</a>
+    <a href="mailto:tiwariankit4569@gmail.com" class="nbtn cb">✉️ Email</a>
+  </nav>
 </header>
 
 <section class="hero">
-    <div class="hero-left">
-        <div class="welcome">
-            <h3>🙏 पधारने वाले सभी आगंतुकों का हार्दिक स्वागत है!</h3>
-            <p>Tiwari Accounting Online पोर्टल पर आपका स्वागत है। हम आपके व्यावसायिक खातों को सशक्त और छात्रों को इंडस्ट्री-रेडी बनाने के लिए प्रतिबद्ध हैं।</p>
-        </div>
-        <h1>Ankit <span>Tiwari</span></h1>
-        <div class="sub">B.Com (Banking, Finance &amp; Accounting) | Tally &amp; GST Expert</div>
-        <p class="desc">Senior Accounting Consultant &amp; Industrial Trainer from District Mauganj, Madhya Pradesh. Providing complete GST, ITR, PAN, Voter ID, Payroll/EPFO, Final Accounts, and Real Company Practical Training.</p>
-        <div class="btns">
-            <a href="tel:+917509927907" class="btn c-green">📞 Click to Call Desk</a>
-            <a href="mailto:tiwariankit4569@gmail.com" class="btn c-blue">✉️ Email Inquiry</a>
-            <button onclick="openModal()" class="btn c-orange">🎓 Apply for Admission</button>
-        </div>
+  <div class="hl">
+    <div class="wel">
+      <h3>🙏 पधारने वाले सभी आगंतुकों का हार्दिक स्वागत है!</h3>
+      <p>Tiwari Accounting Online पोर्टल पर आपका स्वागत है। हम आपके व्यावसायिक खातों को सशक्त और छात्रों को इंडस्ट्री-रेडी बनाने के लिए प्रतिबद्ध हैं।</p>
     </div>
-    <div class="hero-right">
-        <div style="font-size: 3.2rem; margin-bottom: 8px;">📊</div>
-        <h2>TIWARI</h2>
-        <h2>ACCOUNTING</h2>
-        <p>ONLINE SERVICES</p>
+    <h1>Ankit <span>Tiwari</span></h1>
+    <div class="sub">B.Com (Banking, Finance &amp; Accounting) | Tally &amp; GST Expert</div>
+    <p class="desc">Senior Accounting Consultant &amp; Industrial Trainer from District Mauganj, Madhya Pradesh. Complete GST, ITR, PAN, Voter Card, Payroll/EPFO, Final Accounts, and Real Company Practical Training.</p>
+    <div class="btns">
+      <a href="tel:+917509927907" class="btn cg">📞 Click to Call Desk</a>
+      <a href="mailto:tiwariankit4569@gmail.com" class="btn cb">✉️ Email Inquiry</a>
+      <button onclick="openModal()" class="btn co">🎓 Apply for Admission</button>
     </div>
+  </div>
+  <div class="hr">
+    <div style="font-size:3rem;margin-bottom:8px;">📊</div>
+    <h2>TIWARI<br>ACCOUNTING</h2>
+    <p>ONLINE SERVICES</p>
+  </div>
 </section>
 
+<section class="sec" id="services">
+  <h2 class="stitle">Complete <span>GST &amp; Online Services Hub</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🏢 GST Full Services</h3>
+      <ul>
+        <li>New GST Registration &amp; Certificate</li>
+        <li>GSTR-1 &amp; GSTR-3B Monthly/Quarterly Filing</li>
+        <li>GSTR-2B &amp; ITC (Input Tax Credit) Reconciliation</li>
+        <li>GST Amendment, LUT &amp; Cancellation</li>
+        <li>E-Way Bill &amp; GST Notice Reply</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🪪 PAN, Voter Card &amp; ID Services</h3>
+      <ul>
+        <li>New PAN Card Apply &amp; Instant e-PAN</li>
+        <li>PAN Card Correction &amp; Aadhaar Linking</li>
+        <li>New Voter ID Card Registration</li>
+        <li>Voter Card Correction, Shift &amp; Download</li>
+        <li>Aadhaar Update &amp; All Online Identity Works</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📑 Income Tax (ITR) &amp; Accounts</h3>
+      <ul>
+        <li>Salaried &amp; Business ITR-1, 2, 3, 4 Filing</li>
+        <li>AIS / TIS &amp; Form 26AS Verification</li>
+        <li>Final Balance Sheet &amp; P&amp;L Preparation</li>
+        <li>Bank Statement Reconciliation</li>
+        <li>Udyam MSME &amp; Shop Act Registration</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>💼 Payroll, EPFO &amp; CSC Works</h3>
+      <ul>
+        <li>EPFO &amp; PF Monthly Challan Generation</li>
+        <li>ESI Registration &amp; Return Filing</li>
+        <li>UAN Activation, KYC &amp; PF Withdrawal</li>
+        <li>Ayushman Card, Samagra &amp; Caste/Income Cert.</li>
+        <li>All Digital India &amp; CSC Online Services</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="statements">
+  <h2 class="stitle">ITR Book &amp; <span>Balance Sheet Showcase</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>📕 Income Tax Return (ITR Book)</h3>
+      <div class="row"><span>ITR-1 &amp; ITR-2 (Salaried)</span><span>Verified ✓</span></div>
+      <div class="row"><span>ITR-3 &amp; ITR-4 (Business)</span><span>Verified ✓</span></div>
+      <div class="row"><span>AIS / TIS &amp; 26AS Match</span><span>100% Accurate</span></div>
+      <div class="row"><span>Tax Computation Summary</span><span>Ready ✓</span></div>
+    </div>
+    <div class="card">
+      <h3>⚖️ Final Balance Sheet Statement</h3>
+      <div class="row"><span>Trading &amp; Gross Profit A/c</span><span>Balanced ✓</span></div>
+      <div class="row"><span>Profit &amp; Loss Statement</span><span>Balanced ✓</span></div>
+      <div class="row"><span>Capital &amp; Liabilities</span><span>Matched ✓</span></div>
+      <div class="row"><span>Fixed &amp; Current Assets</span><span>Assets = Liabilities</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experience">
