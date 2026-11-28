@@ -18,32 +18,15 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.6; scroll-behavior: smooth; overflow-x: hidden; position: relative; }
 
-        /* Background Floating Accounting Icons */
-        .floating-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .float-item {
-            position: absolute;
-            bottom: -80px;
-            font-size: 2.2rem;
-            opacity: 0.12;
-            color: var(--gold);
-            animation: floatUp 18s linear infinite;
-        }
-        .float-item:nth-child(1) { left: 8%; animation-duration: 16s; animation-delay: 0s; font-size: 2.5rem; }
+        /* Background Floating Icons */
+        .floating-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .float-item { position: absolute; bottom: -80px; font-size: 2.2rem; opacity: 0.12; color: var(--gold); animation: floatUp 18s linear infinite; }
+        .float-item:nth-child(1) { left: 8%; animation-duration: 16s; font-size: 2.5rem; }
         .float-item:nth-child(2) { left: 22%; animation-duration: 22s; animation-delay: 3s; font-size: 2rem; }
         .float-item:nth-child(3) { left: 38%; animation-duration: 19s; animation-delay: 6s; font-size: 2.8rem; }
         .float-item:nth-child(4) { left: 55%; animation-duration: 24s; animation-delay: 1s; font-size: 2.2rem; }
         .float-item:nth-child(5) { left: 72%; animation-duration: 17s; animation-delay: 5s; font-size: 2.6rem; }
         .float-item:nth-child(6) { left: 88%; animation-duration: 21s; animation-delay: 2s; font-size: 2.4rem; }
-        .float-item:nth-child(7) { left: 48%; animation-duration: 25s; animation-delay: 8s; font-size: 2rem; }
 
         @keyframes floatUp {
             0% { transform: translateY(0) rotate(0deg); opacity: 0; }
@@ -52,7 +35,6 @@
             100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
         }
 
-        /* Keep all content above floating background */
         header, section, footer { position: relative; z-index: 2; }
 
         header { background: rgba(8, 15, 36, 0.95); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold); flex-wrap: wrap; gap: 10px; }
@@ -93,7 +75,6 @@
         .card ul li::before { content: '⚡'; position: absolute; left: 0; color: var(--gold); }
         .card p { color: var(--muted); font-size: 0.95rem; }
 
-        /* Visual ITR Book & Balance Sheet Showcase */
         .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
         .doc-visual { background: linear-gradient(145deg, #16213e, #0f172a); border: 2px solid var(--gold); border-radius: 16px; padding: 2rem; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
         .doc-header { display: flex; align-items: center; gap: 12px; border-bottom: 1px dashed rgba(212, 175, 55, 0.4); padding-bottom: 1rem; margin-bottom: 1.2rem; }
@@ -112,7 +93,6 @@
         .contact-box { background: rgba(28, 37, 65, 0.95); padding: 3rem 1.5rem; border-radius: 16px; text-align: center; border: 1px solid rgba(212, 175, 55, 0.3); max-width: 700px; margin: auto; }
         footer { background: #060b18; color: var(--muted); text-align: center; padding: 1.5rem; margin-top: 3rem; font-size: 0.9rem; }
 
-        /* Popup Modal */
         .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.85); padding: 20px; }
         .modal-content { background: var(--card); margin: 3% auto; padding: 2rem; border: 2px solid var(--gold); border-radius: 16px; max-width: 550px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         .close-btn { color: var(--gold); float: right; font-size: 28px; font-weight: bold; cursor: pointer; line-height: 1; }
@@ -132,14 +112,13 @@
         <div class="float-item">📑</div>
         <div class="float-item">🧮</div>
         <div class="float-item">📈</div>
-        <div class="float-item">💼</div>
     </div>
 
     <header>
         <div class="logo">TIWARI ACCOUNTING ONLINE</div>
         <nav>
-            <a href="#services">Online Services</a>
             <a href="#statements">ITR & Balance Sheet</a>
+            <a href="#services">Online Services</a>
             <a href="#about">Experience</a>
             <a href="#training">Training</a>
             <a onclick="openAdmission()">Admission</a>
@@ -152,3 +131,7 @@
         <div class="hero-text">
             <div class="welcome">
                 <h3>🙏 पधारने वाले सभी आगंतुकों का हार्दिक स्वागत है!</h3>
+                <p>Tiwari Accounting Online पोर्टल पर आपका स्वागत है। हम आपके व्यावसायिक खातों को सशक्त और छात्रों को इंडस्ट्री-रेडी बनाने के लिए प्रतिबद्ध हैं।</p>
+            </div>
+            <h1>Ankit <span>Tiwari</span></h1>
+            <div class="subtitle">B.Com (Banking, Finance & Accounting)</div>
