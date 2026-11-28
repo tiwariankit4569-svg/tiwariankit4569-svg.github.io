@@ -31,10 +31,8 @@
             scroll-behavior: smooth;
         }
 
-        /* Header & Navigation */
         header {
             background-color: rgba(11, 19, 43, 0.95);
-            backdrop-filter: blur(10px);
             padding: 1.2rem 6%;
             display: flex;
             justify-content: space-between;
@@ -67,7 +65,6 @@
             text-decoration: none;
             font-weight: 500;
             font-size: 0.95rem;
-            transition: color 0.3s ease;
         }
 
         header nav a:hover {
@@ -85,17 +82,11 @@
             font-size: 0.85rem;
             font-weight: 600;
             text-decoration: none;
-            transition: transform 0.2s ease;
-        }
-
-        .nav-btn:hover {
-            transform: translateY(-2px);
         }
 
         .nav-btn-call { background: var(--call-green); color: #ffffff !important; }
         .nav-btn-email { background: var(--accent-gold); color: #0b132b !important; }
 
-        /* Hero Section */
         .hero {
             padding: 5rem 6% 4rem 6%;
             display: flex;
@@ -127,7 +118,6 @@
         .welcome-banner p {
             color: var(--text-main);
             font-size: 0.95rem;
-            margin-bottom: 0;
         }
 
         .hero-content h1 {
@@ -199,7 +189,6 @@
             margin-top: 8px;
         }
 
-        /* Buttons */
         .btn-group {
             display: flex;
             gap: 1rem;
@@ -211,15 +200,10 @@
             text-decoration: none;
             border-radius: 30px;
             font-weight: 600;
-            transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             font-size: 0.95rem;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
         }
 
         .btn-call {
@@ -237,7 +221,6 @@
             color: #ffffff;
         }
 
-        /* Containers & Sections */
         .container {
             max-width: 1200px;
             margin: auto;
@@ -257,7 +240,6 @@
             color: var(--accent-gold);
         }
 
-        /* Digital Services Hub */
         .digital-services-section {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             border: 2px solid var(--accent-gold);
@@ -279,13 +261,7 @@
             padding: 2.2rem 1.8rem;
             border-radius: 12px;
             text-align: center;
-            transition: transform 0.3s ease;
             position: relative;
-        }
-
-        .highlight-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-gold);
         }
 
         .service-badge {
@@ -329,7 +305,6 @@
             color: var(--accent-gold);
         }
 
-        /* About & Experience Box */
         .about-box {
             background: var(--card-bg);
             border-radius: 16px;
@@ -357,3 +332,33 @@
         }
 
         .about-box strong {
+            color: var(--accent-gold);
+        }
+
+        .about-box ul {
+            list-style: none;
+        }
+
+        .about-box ul li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 1.02rem;
+        }
+
+        .about-box ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
