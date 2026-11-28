@@ -21,12 +21,12 @@
         header { background: #080f24; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold); flex-wrap: wrap; gap: 10px; }
         .logo { font-family: 'Montserrat', sans-serif; color: var(--gold); font-size: 1.3rem; font-weight: 700; }
         nav { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; }
-        nav a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+        nav a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
         nav a:hover { color: var(--gold); }
         .nav-btn { padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
         .btn-call { background: var(--green); color: #fff !important; }
         .btn-mail { background: var(--gold); color: #0b132b !important; }
-        .btn-adm { background: var(--orange); color: #fff !important; }
+        .btn-adm { background: var(--orange); color: #fff !important; cursor: pointer; border: none; }
 
         .hero { padding: 4rem 5%; display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; }
         .hero-text { flex: 1.3; min-width: 280px; }
@@ -38,7 +38,7 @@
         .subtitle { color: var(--gold); font-weight: 600; font-size: 1.1rem; margin-bottom: 1rem; }
         .desc { color: var(--muted); margin-bottom: 1.8rem; font-size: 1rem; }
         .btns { display: flex; gap: 12px; flex-wrap: wrap; }
-        .btn { padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-block; }
+        .btn { padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-block; cursor: pointer; }
 
         .logo-box { flex: 0.7; min-width: 250px; background: var(--card); border: 3px dashed var(--gold); border-radius: 20px; padding: 2.5rem 1.5rem; text-align: center; box-shadow: 0 0 25px rgba(212, 175, 55, 0.15); }
         .logo-box h2 { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; letter-spacing: 1px; }
@@ -63,15 +63,19 @@
         .about-box ul li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: bold; }
         .about-box strong { color: var(--gold); }
 
-        .form-box { background: var(--card); padding: 2.5rem; border-radius: 16px; border: 1px solid var(--gold); max-width: 600px; margin: auto; }
-        .warning { background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; padding: 1rem; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1.5rem; }
-        .group { margin-bottom: 1.2rem; }
-        .group label { display: block; color: var(--gold); margin-bottom: 5px; font-size: 0.9rem; }
-        .group input, .group select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.3); background: var(--bg); color: var(--text); font-size: 1rem; }
-        .submit-btn { width: 100%; padding: 14px; background: var(--orange); color: #fff; border: none; border-radius: 30px; font-size: 1.05rem; font-weight: 600; cursor: pointer; margin-top: 10px; }
-
         .contact-box { background: var(--card); padding: 3rem 1.5rem; border-radius: 16px; text-align: center; border: 1px solid rgba(212, 175, 55, 0.3); max-width: 700px; margin: auto; }
         footer { background: #060b18; color: var(--muted); text-align: center; padding: 1.5rem; margin-top: 3rem; font-size: 0.9rem; }
+
+        /* Popup Modal Styles */
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.85); padding: 20px; }
+        .modal-content { background: var(--card); margin: 3% auto; padding: 2rem; border: 2px solid var(--gold); border-radius: 16px; max-width: 550px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .close-btn { color: var(--gold); float: right; font-size: 28px; font-weight: bold; cursor: pointer; line-height: 1; }
+        .close-btn:hover { color: #fff; }
+        .warning { background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; padding: 0.9rem; border-radius: 8px; font-size: 0.88rem; margin: 1rem 0 1.2rem 0; }
+        .group { margin-bottom: 1rem; text-align: left; }
+        .group label { display: block; color: var(--gold); margin-bottom: 4px; font-size: 0.9rem; }
+        .group input, .group select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.3); background: var(--bg); color: var(--text); font-size: 0.95rem; }
+        .submit-btn { width: 100%; padding: 13px; background: var(--orange); color: #fff; border: none; border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
     </style>
 </head>
 <body>
@@ -82,7 +86,7 @@
             <a href="#services">Online Services</a>
             <a href="#about">Experience</a>
             <a href="#training">Training</a>
-            <a href="#admission">Admission</a>
+            <a onclick="openAdmission()">Admission</a>
             <a href="tel:+917509927907" class="nav-btn btn-call">📞 Call Now</a>
             <a href="mailto:tiwariankit4569@gmail.com" class="nav-btn btn-mail">✉️ Email</a>
         </nav>
@@ -100,7 +104,7 @@
             <div class="btns">
                 <a href="tel:+917509927907" class="btn btn-call">📞 Click to Call Desk</a>
                 <a href="mailto:tiwariankit4569@gmail.com" class="btn btn-mail">✉️ Email Inquiry</a>
-                <a href="#admission" class="btn btn-adm">🎓 Apply for Admission</a>
+                <button onclick="openAdmission()" class="btn btn-adm">🎓 Apply for Admission</button>
             </div>
         </div>
         <div class="logo-box">
@@ -156,6 +160,3 @@
     <section class="container" id="about">
         <h2 class="title">Professional <span>Experience & Expertise</span></h2>
         <div class="about-box">
-            <p>नमस्ते, मैं <strong>अंकित तिवारी (Ankit Tiwari)</strong> हूँ, जो कि <strong>जिला मऊगंज, मध्य प्रदेश</strong> से अपनी व्यावसायिक वित्तीय एवं शिक्षण सेवाएं संचालित करता हूँ। मैंने <strong>B.Com (Banking, Finance & Accounting)</strong> की डिग्री प्राप्त की है और मुझे कंप्यूटर (Tally Prime / Tally ERP 9) तथा मैनुअल पेपर अकाउंटिंग दोनों का गहरा व्यावहारिक अनुभव है।</p>
-            <ul>
-                <li><strong>पेरोल और ईपीएफओ कार्य (Payroll & EPFO Works):</strong> कंपनियों के कर्मचारियों की सैलरी शीट तैयार करना, PF/ESI गणना और EPFO पोर्टल से जुड़े सभी ऑनलाइन कार्य।</li>
